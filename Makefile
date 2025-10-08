@@ -33,3 +33,8 @@ fclean: clean
 	rm -rf $(BINARY)
 	
 re: fclean all
+
+
+
+#need to read online about this and dependency files
+-include $(DEPFILES)
