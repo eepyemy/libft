@@ -4,10 +4,11 @@ ROOT=.
 CODEDIRS=$(ROOT)
 INCDIRS=$(ROOT)
 TEST=.test.c
+TESTP=.testp
 
 CC=gcc
 DEPFLAGS=-MP -MD # generate dependency files (for headers support)
-CFLAGS=-Wall -Werror -Wextra $(foreach D, $(INCDIRS), -I$(D)) $(DEPFLAGS)
+CFLAGS=-g -Wall -Werror -Wextra $(foreach D, $(INCDIRS), -I$(D))
 
 CFILES=$(patsubst $(TEST), '', $(foreach D, $(CODEDIRS), $(wildcard $(D)/*.c)))
 OBJECTS=$(patsubst %.c,%.o,$(CFILES)) # pattern substitution
@@ -25,22 +26,24 @@ $(LIBRARY): $(OBJECTS)
 # -o file => save into output file
 # $< - left side of the rule, but only first file
 %.o:%.c
-	$(CC) $(CFLAGS) -c -o $@ $<
+	$(CC) $(CFLAGS) $(DEPFLAGS) -c -o $@ $<
 
 
 clean: 
-	rm -rf $(OBJECTS) $(DEPFILES)
+	rm -rf *.o
+	rm -rf *.d
 
 fclean: clean 
 	rm -rf $(LIBRARY)
 
 re: fclean all
 
-test: fclean $(LIBRARY)
+test: $(TESTP)
 	norminette
-	$(CC) $(CFLAGS) $(TEST) -o test -l$(NAME) -L$(CURDIR)
-	$(ROOT)/test
-	make clean
+	$(ROOT)/$(TESTP)
+
+$(TESTP): $(LIBRARY) $(TEST)
+	$(CC) $(CFLAGS) $(TEST) -o $@ -l$(NAME) -L$(CURDIR)
 
 #need to read online about this and dependency files
 -include $(DEPFILES)
