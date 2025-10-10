@@ -6,8 +6,9 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 15:29:34 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/09 15:34:48 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/10 20:11:21 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 int	ft_isalpha(int c);
+int	ft_isdigit(int c);
