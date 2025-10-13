@@ -61,14 +61,14 @@ fclean: clean
 re: fclean all
 
 test: $(TESTP)
+	@printf "$(BLUE)"
+	norminette || true
+	@sleep 0.5
+	@printf "$(DEFAULT)"
+
 	@printf "$(YELLOW)"
 	@echo "Running tests"
 	@printf "$(DEFAULT)"
-
-	@printf "$(BLUE)"
-	norminette || true
-	@printf "$(DEFAULT)"
-	
 	@$(ROOT)/$(TESTP)
 	@echo ""
 
