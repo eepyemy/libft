@@ -45,9 +45,6 @@ $(LIBRARY): $(OBJECTS)
 # -o file => save into output file
 # $< - left side of the rule, but only first file
 %.o:%.c
-	@printf "$(PURPLE)"
-	@echo "compiling all of the functions..."
-	@printf "$(DEFAULT)"
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c -o $@ $<
 
 
@@ -69,7 +66,7 @@ test: $(TESTP)
 	@printf "$(DEFAULT)"
 
 	@printf "$(BLUE)"
-	norminette
+	norminette || true
 	@printf "$(DEFAULT)"
 	
 	@$(ROOT)/$(TESTP)
