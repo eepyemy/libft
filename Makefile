@@ -25,7 +25,7 @@ CHECKMARK=\xE2\x9C\x93
 
 CC=gcc
 DEPFLAGS=-MP -MD # generate dependency files (for headers support)
-CFLAGS=-g -Wall -Werror -Wextra $(foreach D, $(INCDIRS), -I$(D))
+CFLAGS=-g -Wall -Werror -Wextra $(foreach D, $(INCDIRS), -I$(D)) -lbsd
 
 CFILES=$(patsubst $(TEST), '', $(foreach D, $(CODEDIRS), $(wildcard $(D)/*.c)))
 OBJECTS=$(patsubst %.c,%.o,$(CFILES)) # pattern substitution
