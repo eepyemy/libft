@@ -6,27 +6,33 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:46:03 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/15 16:46:03 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/23 15:02:53 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+#define BACKWARDS -1
+#define FORWARD 1
 
 void	*ft_memmove(void *dest, const void *src, t_size n)
 {
 	void	*result;
-	t_size	i;
+	int		direction;
 
 	result = dest;
-	dest = (dest + n - 1);
-	src = (src + n - 1);
-	i = 0;
-	while (i < n)
+	direction = FORWARD;
+	if (dest > src)
 	{
-		*((char *)dest) = *((char *)src);
-		i++;
-		dest--;
-		src--;
+		dest = (dest + n - 1);
+		src = (src + n - 1);
+		direction = BACKWARDS;
+	}
+	while (n > 0)
+	{
+		*((unsigned char *)dest) = *((unsigned char *)src);
+		dest += direction;
+		src += direction;
+		n--;
 	}
 	return (result);
 }

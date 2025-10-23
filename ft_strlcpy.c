@@ -6,7 +6,7 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 17:02:53 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/15 18:28:15 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/23 16:01:59 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,5 +23,5 @@ t_size	ft_strlcpy(char *dst, const char *src, t_size size)
 		i++;
 	}
 	dst[i] = '\0';
-	return (i);
+	return (ft_strlen(src));
 }
