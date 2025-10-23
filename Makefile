@@ -1,5 +1,4 @@
-NAME=ft
-LIBRARY=lib$(NAME).a
+NAME=libft.a
 ROOT=.
 CODEDIRS=$(ROOT)
 INCDIRS=$(ROOT)
@@ -34,9 +33,9 @@ DEPFILES=$(patsubst %.c,%.d,$(CFILES))
 # $^ - right side of the rule (all)
 
 # this one runs first
-all: $(LIBRARY)
+all: $(NAME)
 
-$(LIBRARY): $(OBJECTS)
+$(NAME): $(OBJECTS)
 	@printf "$(PINK)"
 	@ar r $@ $^
 	@printf "$(DEFAULT)"
@@ -56,7 +55,7 @@ clean:
 	rm -rf *.d
 
 fclean: clean 
-	rm -rf $(LIBRARY)
+	rm -rf $(NAME)
 
 re: fclean all
 
@@ -72,11 +71,11 @@ test: $(TESTP)
 	@$(ROOT)/$(TESTP)
 	@echo ""
 
-$(TESTP): $(LIBRARY) $(TEST)
+$(TESTP): $(NAME) $(TEST)
 	@printf "$(PURPLE)"
 	@echo "compiling tests..."
 	@printf "$(DEFAULT)"
-	@$(CC) $(CFLAGS) $(TEST) -o $@ -lbsd -l$(NAME) -L$(CURDIR)
+	@$(CC) $(CFLAGS) $(TEST) -o $@ -lbsd -l:$(NAME) -L$(CURDIR)
 
 preproc: $(TEST)
 	$(CC) $(CFLAGS) -E $<
