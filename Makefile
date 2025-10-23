@@ -25,7 +25,7 @@ CHECKMARK=\xE2\x9C\x93
 
 CC=gcc
 DEPFLAGS=-MP -MD # generate dependency files (for headers support)
-CFLAGS=-g -Wall -Werror -Wextra $(foreach D, $(INCDIRS), -I$(D)) -lbsd
+CFLAGS=-g -Wall -Werror -Wextra $(foreach D, $(INCDIRS), -I$(D))
 
 CFILES=$(patsubst $(TEST), '', $(foreach D, $(CODEDIRS), $(wildcard $(D)/*.c)))
 OBJECTS=$(patsubst %.c,%.o,$(CFILES)) # pattern substitution
@@ -76,7 +76,7 @@ $(TESTP): $(LIBRARY) $(TEST)
 	@printf "$(PURPLE)"
 	@echo "compiling tests..."
 	@printf "$(DEFAULT)"
-	@$(CC) $(CFLAGS) $(TEST) -o $@ -l$(NAME) -L$(CURDIR)
+	@$(CC) $(CFLAGS) $(TEST) -o $@ -lbsd -l$(NAME) -L$(CURDIR)
 
 preproc: $(TEST)
 	$(CC) $(CFLAGS) -E $<
