@@ -71,7 +71,7 @@ test: $(TESTP)
 	@$(ROOT)/$(TESTP)
 	@echo ""
 
-$(TESTP): $(NAME) $(TEST)
+$(TESTP): $(NAME) $(TEST) .for_each_tests.h
 	@printf "$(PURPLE)"
 	@echo "compiling tests..."
 	@printf "$(DEFAULT)"

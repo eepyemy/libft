@@ -1,6 +1,4 @@
 *.d
 *.o
 *.a
-.test.c
-.testp
-.vscode
+.*
