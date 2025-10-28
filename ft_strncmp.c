@@ -6,15 +6,15 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 20:02:44 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/25 23:17:23 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/28 15:35:24 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_strncmp(const char *s1, const char *s2, t_size n)
+int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
-	t_size	i;
+	size_t	i;
 
 	i = 0;
 	while (i < n && s1[i] != '\0' && s2[i] != '\0')

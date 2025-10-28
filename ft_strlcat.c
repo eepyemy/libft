@@ -6,17 +6,17 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 16:04:47 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/23 19:21:39 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/28 15:35:24 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-t_size	ft_strlcat(char *dst, const char *src, t_size size)
+size_t	ft_strlcat(char *dst, const char *src, size_t size)
 {
-	t_size	i;
-	t_size	dst_len;
-	t_size	src_len;
+	size_t	i;
+	size_t	dst_len;
+	size_t	src_len;
 
 	i = 0;
 	dst_len = ft_strlen(dst);

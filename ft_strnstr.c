@@ -6,7 +6,7 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 17:31:57 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/26 21:28:04 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/28 15:35:24 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,10 @@
 // 		return (x);
 // }
 
-char	*ft_strnstr(const char *big, const char *little, t_size len)
+char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
-	t_size	i;
-	t_size	little_len;
+	size_t	i;
+	size_t	little_len;
 
 	i = 0;
 	little_len = ft_strlen(little);

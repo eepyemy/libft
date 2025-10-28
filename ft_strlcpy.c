@@ -6,15 +6,15 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/15 17:02:53 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/23 19:12:43 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/28 15:35:24 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-t_size	ft_strlcpy(char *dst, const char *src, t_size size)
+size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {
-	t_size	i;
+	size_t	i;
 
 	i = 0;
 	while (i + 1 < size && src[i] != '\0')

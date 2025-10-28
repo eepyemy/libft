@@ -2,8 +2,6 @@ NAME=libft.a
 ROOT=.
 CODEDIRS=$(ROOT)
 INCDIRS=$(ROOT)
-TEST=.test.c
-TESTP=.testp
 
 GREEN=\033[38;5;118m
 LORANGE=\033[38;5;216m
@@ -46,7 +44,6 @@ $(NAME): $(OBJECTS)
 %.o:%.c
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c -o $@ $<
 
-
 clean: 
 	@printf "$(LORANGE)"
 	@echo "cleaning the files"...
@@ -59,28 +56,7 @@ fclean: clean
 
 re: fclean all
 
-test: $(TESTP)
-	@printf "$(BLUE)"
-	norminette || true
-	@sleep 0.5
-	@printf "$(DEFAULT)"
-
-	@printf "$(YELLOW)"
-	@echo "Running tests"
-	@printf "$(DEFAULT)"
-	@$(ROOT)/$(TESTP)
-	@echo ""
-
-$(TESTP): $(NAME) $(TEST) .for_each_tests.h .config.h
-	@printf "$(PURPLE)"
-	@echo "compiling tests..."
-	@printf "$(DEFAULT)"
-	@$(CC) $(CFLAGS) $(TEST) -o $@ -lbsd -l:$(NAME) -L$(CURDIR)
-
-preproc: $(TEST)
-	$(CC) $(CFLAGS) -E $<
-
-.PHONY: clean fclean re test all preproc
+.PHONY: clean fclean re all preproc
 
 #need to read online about this and dependency files
 -include $(DEPFILES)

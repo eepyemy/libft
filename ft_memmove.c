@@ -6,7 +6,7 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:46:03 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/23 15:02:53 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/28 15:35:24 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 #define BACKWARDS -1
 #define FORWARD 1
 
-void	*ft_memmove(void *dest, const void *src, t_size n)
+void	*ft_memmove(void *dest, const void *src, size_t n)
 {
 	void	*result;
 	int		direction;
