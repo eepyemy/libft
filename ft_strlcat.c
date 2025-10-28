@@ -6,7 +6,7 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 16:04:47 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/28 15:35:24 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/28 17:48:27 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ size_t	ft_strlcat(char *dst, const char *src, size_t size)
 	i = 0;
 	dst_len = ft_strlen(dst);
 	src_len = ft_strlen(src);
-	if (size <= 1 + dst_len || *src == '\0')
-		return (dst_len);
-	while (src[i] != '\0' && i + 1 < size)
+	if (size <= dst_len)
+		return (src_len + size);
+	while (src[i] != '\0' && i + dst_len + 1 < size)
 	{
 		dst[dst_len + i] = src[i];
 		i++;
