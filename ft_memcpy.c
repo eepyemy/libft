@@ -6,7 +6,7 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/14 19:42:44 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/28 15:35:24 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/29 17:37:37 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@ void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
 	void	*result;
 
+	if (dest == NULL && src == NULL)
+		return (NULL);
 	result = dest;
-	if (dest == 0 || src == 0)
-		return (result);
 	while (n > 0)
 	{
 		*((unsigned char *) dest) = *((unsigned char *) src);

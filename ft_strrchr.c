@@ -6,7 +6,7 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 19:43:41 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/28 15:35:24 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/29 17:03:40 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,13 +18,13 @@ char	*ft_strrchr(const char *s, int c)
 
 	len = ft_strlen(s);
 	s = s + len;
-	if (c == *s)
+	if ((char) c == *s)
 		return ((char *) s);
 	if (len > 0)
 		s--;
 	while (len > 0)
 	{
-		if (*s == c)
+		if (*s == (char) c)
 			return ((char *) s);
 		s--;
 		len--;
