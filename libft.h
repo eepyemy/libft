@@ -6,7 +6,7 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 15:29:34 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/29 17:46:46 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/29 18:18:25 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,5 +35,6 @@ void	*ft_memchr(const void *s, int c, size_t n);
 int		ft_memcmp(const void *s1, const void *s2, size_t n);
 char	*ft_strnstr(const char *big, const char *little, size_t len);
 int		ft_atoi(const char *nptr);
+void	*ft_calloc(size_t nmemb, size_t size);
 
 #endif
