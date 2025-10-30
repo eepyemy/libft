@@ -6,19 +6,11 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 17:31:57 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/28 15:35:24 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/30 15:33:45 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
-// static t_size	min(t_size x, t_size y)
-// {
-// 	if (x > y)
-// 		return (y);
-// 	else
-// 		return (x);
-// }
 
 char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
@@ -36,5 +28,5 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 	}
 	if (big[0] == '\0' && little[0] == '\0')
 		return ((char *)big);
-	return ((void *)0);
+	return (NULL);
 }

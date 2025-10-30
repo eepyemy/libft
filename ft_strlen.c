@@ -6,13 +6,15 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 20:13:50 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/13 20:22:56 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/10/30 15:28:35 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_strlen(const char *s)
+#include "libft.h"
+
+size_t	ft_strlen(const char *s)
 {
-	int	size;
+	size_t	size;
 
 	size = 0;
 	while (s[size] != '\0')
