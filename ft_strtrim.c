@@ -6,7 +6,7 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 16:23:45 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/30 17:14:00 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/11/01 16:05:33 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ char	*ft_strtrim(char const *s1, char const *set)
 	size_t	len;
 	size_t	i;
 
+	// change backwards i behaviour via i shoul dnot run past start
 	i = 0;
 	start = ft_strlen(s1);
 	while (s1[i] != '\0' && part_of(set, s1[i]) == IS_PART)
