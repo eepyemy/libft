@@ -6,7 +6,7 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/02 17:56:30 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/11/02 20:05:09 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/11/02 20:56:07 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	ft_lstadd_front(t_list **lst, t_list *new)
 {
-	if (*lst != NULL)
+	if (lst != NULL)
 	{
 		new->next = (*lst);
 		*lst = new;
