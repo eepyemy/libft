@@ -59,13 +59,12 @@ fclean: clean
 
 re: fclean all
 
-bonus: $(OBONUS)
+bonus: $(NAME) $(OBONUS)
 	@printf "$(PINK)"
-	@ar r $(NAME) $^ 
+	ar r $< $(filter-out $<, $^)
 	@printf "$(DEFAULT)"
 
 .PHONY: clean fclean re all preproc bonus
 
-#$< $(filter-out $<, $^)
 #need to read online about this and dependency files
 -include $(DEPFILES)
