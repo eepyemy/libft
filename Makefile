@@ -24,9 +24,12 @@ CC=gcc
 DEPFLAGS=-MP -MD # generate dependency files (for headers support)
 CFLAGS=-g -Wall -Werror -Wextra $(foreach D, $(INCDIRS), -I$(D))
 
-CFILES=$(patsubst $(TEST), '', $(foreach D, $(CODEDIRS), $(wildcard $(D)/*.c)))
-OBJECTS=$(patsubst %.c,%.o,$(CFILES)) # pattern substitution
-DEPFILES=$(patsubst %.c,%.d,$(CFILES))
+CBONUS=$(foreach D, $(CODEDIRS), $(wildcard $(D)/ft_lst*.c))
+CFILES=$(filter-out $(CBONUS), $(foreach D, $(CODEDIRS), $(wildcard $(D)/*.c)))
+OBJECTS=$(CFILES:.c=.o) # pattern substitution
+DEPFILES=$(CFILES:.c=.d)
+OBONUS=$(CBONUS:.c=.o)
+DBONUS=$(CBONUS:.c=.d)
 # $@ - left side ofthe rule
 # $^ - right side of the rule (all)
 
@@ -56,7 +59,13 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: clean fclean re all preproc
+bonus: $(OBONUS)
+	@printf "$(PINK)"
+	@ar r $(NAME) $^ 
+	@printf "$(DEFAULT)"
 
+.PHONY: clean fclean re all preproc bonus
+
+#$< $(filter-out $<, $^)
 #need to read online about this and dependency files
 -include $(DEPFILES)
