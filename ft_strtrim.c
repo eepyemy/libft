@@ -6,7 +6,7 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 16:23:45 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/11/01 16:05:33 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/11/02 14:40:43 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,6 @@ static int	part_of(char const *set, char c)
 			return (IS_PART);
 		set++;
 	}
-	if (*set == c)
-		return (IS_PART);
 	return (NOT_PART);
 }
 
@@ -44,7 +42,6 @@ char	*ft_strtrim(char const *s1, char const *set)
 	size_t	len;
 	size_t	i;
 
-	// change backwards i behaviour via i shoul dnot run past start
 	i = 0;
 	start = ft_strlen(s1);
 	while (s1[i] != '\0' && part_of(set, s1[i]) == IS_PART)
@@ -53,9 +50,9 @@ char	*ft_strtrim(char const *s1, char const *set)
 		swap(&i, &start);
 	if (i != 0)
 		i--;
-	while (i != ULLONG_MAX && part_of(set, s1[i]) == IS_PART)
+	while (i > start && part_of(set, s1[i]) == IS_PART)
 		i--;
-	if (i == ULONG_MAX)
+	if (s1[i] == '\0' && s1[start] == '\0')
 		len = 0;
 	else
 		len = i - start + 1;
