@@ -6,13 +6,19 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/09 15:29:34 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/11/02 20:15:05 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/11/03 14:46:00 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 # include <stddef.h>
+
+# define WHITESPACES "\v\f\t\r\n "
+# define DOES 1
+# define DOESNT 0
+# define POSITIVE 1
+# define NEGATIVE -1
 
 typedef struct s_list
 {
