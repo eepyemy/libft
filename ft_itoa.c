@@ -6,12 +6,11 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 20:18:26 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/11/02 15:04:23 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/11/03 15:16:49 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include "limits.h"
 
 static void	append(char c, char *s)
 {
