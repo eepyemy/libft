@@ -20,7 +20,7 @@ BOLD=\033[1m
 DEFAULT=\033[0m
 CHECKMARK=\xE2\x9C\x93
 
-CC=gcc
+CC=cc
 DEPFLAGS=-MP -MD # generate dependency files (for headers support)
 CFLAGS=-g -Wall -Werror -Wextra $(foreach D, $(INCDIRS), -I$(D))
 
@@ -38,7 +38,7 @@ all: $(NAME)
 
 $(NAME): $(OBJECTS)
 	@printf "$(PINK)"
-	@ar r $@ $^
+	@ar rcs $@ $^
 	@printf "$(DEFAULT)"
 
 # -c => no linking during compilation
@@ -61,7 +61,7 @@ re: fclean all
 
 bonus: $(NAME) $(OBONUS)
 	@printf "$(PINK)"
-	ar r $< $(filter-out $<, $^)
+	ar rcs $< $(filter-out $<, $^)
 	@printf "$(DEFAULT)"
 
 .PHONY: clean fclean re all preproc bonus
