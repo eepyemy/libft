@@ -64,7 +64,7 @@ bonus: $(NAME) $(OBONUS)
 	ar rcs $< $(filter-out $<, $^)
 	@printf "$(DEFAULT)"
 
-.PHONY: clean fclean re all preproc bonus
+.PHONY: clean fclean re all bonus
 
 #need to read online about this and dependency files
 -include $(DEPFILES)
