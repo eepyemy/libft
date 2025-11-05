@@ -6,12 +6,11 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 21:31:57 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/11/03 14:47:23 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/11/05 16:25:53 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
 #define WHITESPACES "\v\f\t\r\n "
 #define DOES 1
 #define DOESNT 0

@@ -6,12 +6,11 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 16:23:45 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/11/02 14:40:43 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/11/05 16:06:05 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include "limits.h"
 #define IS_PART 1
 #define NOT_PART 0
 

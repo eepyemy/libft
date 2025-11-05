@@ -6,13 +6,13 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/30 17:24:56 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/11/03 15:03:18 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/11/05 16:09:44 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include <stdlib.h>
-#include <stdio.h>
+//#include <stdio.h>
 
 static size_t	split_len(char const *s, char c)
 {
@@ -33,7 +33,7 @@ static size_t	split_len(char const *s, char c)
 	return (size);
 }
 
-// char	*quick(const char *s, size_t start, size_t len)
+// char	*malloc_fail_test(const char *s, size_t start, size_t len)
 // {
 // 	printf("%ld", len);
 // 	printf("%ld", start);
@@ -44,7 +44,7 @@ static size_t	split_len(char const *s, char c)
 // 		return (ft_strdup("hello"));
 // }
 
-static void	safeinit(char *elem, size_t ind, char ***tab, size_t size)
+static void	safe_init(char *elem, size_t ind, char ***tab, size_t size)
 {
 	size_t	i;
 
@@ -67,18 +67,19 @@ char	**ft_split(char const *s, char c)
 	size_t			size;
 	char			**r;
 
-	i = 0;
 	r = (char **) ft_calloc(split_len(s, c) + 1, sizeof(char *));
 	i = 0;
 	size = 0;
 	while (s[i] != '\0' && r != NULL)
 	{
 		if (s[i] != '\0' && s[i] != c)
-			start = i + ((size++) * 0);
+			start = i;
+		if (s[i] != '\0' && s[i] != c)
+			size++;
 		while (s[i] != '\0' && s[i] != c)
 			i++;
 		if (i > 0)
-			safeinit(ft_substr(s, start, i - start), size - 1, &r, size - 1);
+			safe_init(ft_substr(s, start, i - start), size - 1, &r, size - 1);
 		while (s[i] != '\0' && s[i] == c)
 			i++;
 	}

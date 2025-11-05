@@ -6,7 +6,7 @@
 /*   By: eepyemy <emy.ict@proton.me>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 19:33:39 by eepyemy           #+#    #+#             */
-/*   Updated: 2025/10/29 17:03:23 by eepyemy          ###   ########.fr       */
+/*   Updated: 2025/11/05 16:07:56 by eepyemy          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,5 @@ char	*ft_strchr(const char *s, int c)
 	}
 	if ((char) c == *s)
 		return ((char *) s);
-	return ((void *)0);
+	return (NULL);
 }
